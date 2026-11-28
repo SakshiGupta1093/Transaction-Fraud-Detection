@@ -1,0 +1,22 @@
+# Data: the raw CSV (~494 MB) and everything derived from it stay local.
+data/
+
+# Python environment and caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# DuckDB database files (can be several GB)
+*.duckdb
+*.duckdb.wal
+
+# Secrets and editor settings
+.env
+.vscode/
+
+# OS clutter
+Thumbs.db
+.DS_Store

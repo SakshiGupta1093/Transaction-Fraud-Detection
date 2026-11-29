@@ -14,24 +14,16 @@ Run from the project root:
 from pathlib import Path
 
 import duckdb
-import matplotlib
-
-matplotlib.use("Agg")  # render to files; no display needed
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from src.plotting import FIG_DIR, FRAUD, INK, INK_2, LEGIT, save, setup_matplotlib
 from src.reporting import Report
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "data" / "processed" / "paysim.duckdb"
-FIG_DIR = ROOT / "reports" / "figures"
 REPORT_PATH = ROOT / "reports" / "eda_findings.md"
-
-# Colors: one fixed color per class across every chart (legit = blue,
-# fraud = orange), plus recessive gray chrome.
-LEGIT, FRAUD = "#257de0", "#f47230"
-INK, INK_2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 
 # Fraud only occurs in these two types (verified in section 2); the
 # per-type deep dives below restrict to them.
@@ -48,40 +40,6 @@ CENT = 0.01
 # ----------------------------------------------------------------------------
 def q(con: duckdb.DuckDBPyConnection, sql: str) -> pd.DataFrame:
     return con.sql(sql).df()
-
-
-def setup_matplotlib() -> None:
-    plt.rcParams.update({
-        "font.family": "sans-serif",
-        "font.sans-serif": ["Segoe UI", "Helvetica", "Arial", "DejaVu Sans"],
-        "font.size": 10,
-        "text.color": INK,
-        "axes.labelcolor": INK_2,
-        "axes.edgecolor": AXIS,
-        "axes.titlesize": 11,
-        "axes.titleweight": "bold",
-        "axes.titlelocation": "left",
-        "axes.spines.top": False,
-        "axes.spines.right": False,
-        "axes.grid": True,
-        "axes.axisbelow": True,
-        "grid.color": GRID,
-        "grid.linewidth": 0.8,
-        "xtick.color": INK_2,
-        "ytick.color": INK_2,
-        "legend.frameon": False,
-        "figure.dpi": 100,
-        "savefig.dpi": 150,
-        "savefig.bbox": "tight",
-        "savefig.facecolor": "white",
-    })
-
-
-def save(fig: plt.Figure, name: str) -> Path:
-    path = FIG_DIR / name
-    fig.savefig(path)
-    plt.close(fig)
-    return path
 
 
 # ----------------------------------------------------------------------------

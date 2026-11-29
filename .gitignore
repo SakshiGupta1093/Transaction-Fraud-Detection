@@ -20,3 +20,6 @@ __pycache__/
 # OS clutter
 Thumbs.db
 .DS_Store
+
+# Trained models: rebuilt from data by `python -m src.train`
+models/
